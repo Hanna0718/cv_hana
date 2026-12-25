@@ -1,0 +1,1555 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hanna Maranatha | Portfolio</title>
+  <meta name="description" content="Portfolio of Hanna Maranatha — Informatics student building web apps, REST APIs, IoT prototypes, and smart digital solutions." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;0,900;1,400;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            forest: '#314835',
+            cream: '#F4EFE6',
+            ink: '#111111',
+            mustard: '#F2B233',
+            terra: '#D96B43',
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+          },
+          boxShadow: {
+            hard: '6px 6px 0px #111111',
+            'hard-sm': '4px 4px 0px #111111',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    :root {
+      --forest: #314835;
+      --cream: #F4EFE6;
+      --ink: #111111;
+      --mustard: #F2B233;
+      --terra: #D96B43;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+      background: var(--cream);
+      color: var(--ink);
+      overflow-x: hidden;
+    }
+    .font-editorial { font-family: 'Playfair Display', Georgia, serif; }
+
+    /* Outlined decorative text */
+    .outline-text {
+      color: transparent;
+      -webkit-text-stroke: 2px var(--cream);
+      text-stroke: 2px var(--cream);
+      paint-order: stroke fill;
+    }
+    .outline-text-dark {
+      color: transparent;
+      -webkit-text-stroke: 1.5px rgba(17,17,17,0.18);
+      text-stroke: 1.5px rgba(17,17,17,0.18);
+    }
+    .outline-text-cream {
+      color: transparent;
+      -webkit-text-stroke: 1.5px rgba(244,239,230,0.22);
+      text-stroke: 1.5px rgba(244,239,230,0.22);
+    }
+
+    /* Grain overlay for editorial feel */
+    .grain::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.06;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      mix-blend-mode: multiply;
+    }
+
+    /* Star decoration */
+    .star {
+      display: inline-block;
+      line-height: 1;
+      color: var(--mustard);
+      font-size: 1.5rem;
+    }
+    .star-terra { color: var(--terra); }
+
+    /* Crisp borders */
+    .border-ink-2 { border: 2px solid var(--ink); }
+
+    /* Hover lift */
+    .lift {
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .lift:hover {
+      transform: translate(-3px, -3px);
+      box-shadow: 7px 7px 0px var(--ink);
+    }
+
+    /* Nav link underline */
+    .nav-link {
+      position: relative;
+    }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -4px;
+      width: 100%;
+      height: 2px;
+      background: var(--mustard);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.25s ease;
+    }
+    .nav-link:hover::after { transform: scaleX(1); }
+
+    /* Scroll down button pulse */
+    @keyframes softPulse {
+      0%, 100% { transform: translate(-50%, 50%) scale(1); }
+      50% { transform: translate(-50%, 50%) scale(1.05); }
+    }
+    .scroll-btn {
+      animation: softPulse 2.4s ease-in-out infinite;
+    }
+    .scroll-btn:hover { animation: none; transform: translate(-50%, 50%) scale(1.06); }
+
+    /* Project image zoom */
+    .img-zoom img {
+      transition: transform 0.5s ease;
+    }
+    .img-zoom:hover img {
+      transform: scale(1.04);
+    }
+
+    /* Mobile menu */
+    .mobile-menu {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.35s ease;
+    }
+    .mobile-menu.open { max-height: 420px; }
+
+    /* Section label */
+    .section-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+    }
+
+    /* Reveal on scroll */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Decorative marquee-like portfolio text sizing */
+    .hero-title {
+      font-size: clamp(3.5rem, 11vw, 10.5rem);
+      line-height: 0.88;
+      letter-spacing: -0.02em;
+    }
+    .resume-bg-text {
+      font-size: clamp(4rem, 12vw, 11rem);
+      line-height: 0.85;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+      user-select: none;
+    }
+
+    /* Language toggle */
+    .lang-btn {
+      color: rgba(244, 239, 230, 0.7);
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+    .lang-btn:hover { color: var(--cream); }
+    .lang-btn.is-active {
+      background: var(--mustard);
+      color: var(--ink);
+    }
+
+    /* Focus styles */
+    a:focus-visible, button:focus-visible {
+      outline: 2px solid var(--mustard);
+      outline-offset: 3px;
+    }
+
+    /* Image fallback */
+    .img-fallback {
+      background: linear-gradient(135deg, #d9d2c6 0%, #cfc6b6 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #6b655a;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+  </style>
+</head>
+<body class="antialiased">
+
+  <!-- ==================== NAVBAR ==================== -->
+  <header class="fixed top-0 left-0 w-full z-50 bg-forest/95 backdrop-blur-sm border-b-2 border-ink">
+    <nav class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
+      <div class="flex items-center justify-between h-20">
+        <a href="#home" class="flex items-center gap-3 group">
+          <span class="text-mustard text-2xl leading-none transition-transform duration-300 group-hover:rotate-45 inline-block">✦</span>
+          <span class="font-editorial text-cream text-xl sm:text-2xl font-bold tracking-tight">Hanna</span>
+        </a>
+
+        <!-- Desktop nav -->
+        <div class="hidden md:flex items-center gap-5 lg:gap-8">
+          <a href="#about" data-i18n="nav.about" class="nav-link text-cream/90 hover:text-cream text-sm font-semibold tracking-wide transition-colors">About me</a>
+          <a href="#experience" data-i18n="nav.experience" class="nav-link text-cream/90 hover:text-cream text-sm font-semibold tracking-wide transition-colors">Experience</a>
+          <a href="#projects" data-i18n="nav.projects" class="nav-link text-cream/90 hover:text-cream text-sm font-semibold tracking-wide transition-colors">Projects</a>
+          <div class="lang-toggle inline-flex items-center rounded-full border-2 border-cream/40 bg-forest/60 px-1 py-0.5 text-[11px] font-extrabold tracking-wider" role="group" aria-label="Language / Bahasa">
+            <button type="button" data-lang="en" class="lang-btn is-active rounded-full px-2.5 py-1" aria-pressed="true">EN</button>
+            <span class="text-cream/40 px-0.5" aria-hidden="true">|</span>
+            <button type="button" data-lang="id" class="lang-btn rounded-full px-2.5 py-1" aria-pressed="false">ID</button>
+          </div>
+          <a href="mailto:hannamaranatha308@gmail.com" class="inline-flex items-center gap-2 bg-mustard text-ink font-bold text-sm px-6 py-3 rounded-full border-2 border-ink hover:bg-[#f7c04a] transition-all duration-200 hover:-translate-y-0.5 shadow-[3px_3px_0px_#111111]">
+            <span data-i18n="nav.cta">Get in touch!</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+
+        <!-- Mobile button -->
+        <button id="menuBtn" data-i18n-aria="menu.open" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu" class="md:hidden inline-flex items-center justify-center w-11 h-11 rounded-full border-2 border-cream/40 text-cream hover:bg-cream/10 transition">
+          <svg id="menuIcon" xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Mobile menu -->
+      <div id="mobileMenu" class="mobile-menu md:hidden border-t border-cream/10">
+        <div class="py-5 flex flex-col gap-4">
+          <div class="lang-toggle inline-flex items-center self-start rounded-full border-2 border-cream/40 bg-forest/60 px-1 py-0.5 text-[11px] font-extrabold tracking-wider" role="group" aria-label="Language / Bahasa">
+            <button type="button" data-lang="en" class="lang-btn is-active rounded-full px-2.5 py-1" aria-pressed="true">EN</button>
+            <span class="text-cream/40 px-0.5" aria-hidden="true">|</span>
+            <button type="button" data-lang="id" class="lang-btn rounded-full px-2.5 py-1" aria-pressed="false">ID</button>
+          </div>
+          <a href="#about" data-i18n="nav.about" class="mobile-nav-link text-cream/90 hover:text-mustard text-sm font-semibold tracking-wide">About me</a>
+          <a href="#experience" data-i18n="nav.experience" class="mobile-nav-link text-cream/90 hover:text-mustard text-sm font-semibold tracking-wide">Experience</a>
+          <a href="#projects" data-i18n="nav.projects" class="mobile-nav-link text-cream/90 hover:text-mustard text-sm font-semibold tracking-wide">Projects</a>
+          <a href="mailto:hannamaranatha308@gmail.com" class="inline-flex items-center justify-center gap-2 bg-mustard text-ink font-bold text-sm px-6 py-3 rounded-full border-2 border-ink w-fit mt-2">
+            <span data-i18n="nav.cta">Get in touch!</span> <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ==================== HERO ==================== -->
+  <section id="home" class="relative bg-forest text-cream pt-28 md:pt-32 overflow-hidden grain">
+    <!-- Decorative stars -->
+    <span class="absolute top-28 left-6 sm:left-14 text-mustard text-3xl sm:text-4xl opacity-90 hidden sm:block">✦</span>
+    <span class="absolute top-40 right-8 sm:right-20 text-terra text-2xl sm:text-3xl opacity-90">✦</span>
+    <span class="absolute bottom-36 left-1/2 text-mustard text-xl opacity-70 hidden lg:block">✦</span>
+
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 relative">
+      <!-- Big layered PORTFOLIO typography -->
+      <div class="relative pt-6 md:pt-10 pb-0 select-none">
+        <p data-i18n="hero.wordmark" class="font-editorial font-black hero-title text-cream leading-none tracking-tight">PORTFOLIO</p>
+        <p data-i18n="hero.wordmark" class="font-editorial font-black hero-title outline-text leading-none tracking-tight -mt-2 sm:-mt-4 md:-mt-6">PORTFOLIO</p>
+        <p data-i18n="hero.wordmark" class="font-editorial font-black hero-title outline-text leading-none tracking-tight -mt-2 sm:-mt-4 md:-mt-6 opacity-50 hidden sm:block">PORTFOLIO</p>
+      </div>
+
+      <!-- Content row: bio + photo + socials -->
+      <div class="relative -mt-6 sm:-mt-10 md:-mt-20 lg:-mt-28 pb-20 md:pb-24">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-6 items-end">
+          <!-- Left: bio -->
+          <div class="lg:col-span-3 order-2 lg:order-1 pb-2 lg:pb-10 reveal">
+            <div class="flex items-center gap-3 mb-4">
+              <span class="w-10 h-[2px] bg-mustard"></span>
+              <span data-i18n="hero.role" class="section-tag text-mustard">Informatics Student</span>
+            </div>
+            <p data-i18n="hero.bio" class="text-cream/85 text-base sm:text-lg leading-relaxed max-w-sm">
+              Informatics student building web apps, REST APIs, IoT prototypes, and smart digital solutions.
+            </p>
+            <div class="mt-6 flex items-center gap-3 text-cream/60 text-sm">
+              <span class="text-terra text-lg">✦</span>
+              <span>Surabaya, Indonesia</span>
+            </div>
+          </div>
+
+          <!-- Center: portrait -->
+          <div class="lg:col-span-6 order-1 lg:order-2 flex justify-center reveal">
+            <div class="relative w-full max-w-[420px] md:max-w-[480px]">
+              <!-- decorative frame behind -->
+              <div class="absolute -top-4 -right-4 sm:-top-5 sm:-right-5 w-full h-full border-2 border-mustard/70 z-0"></div>
+              <div class="absolute -bottom-4 -left-4 sm:-bottom-5 sm:-left-5 w-28 h-28 bg-terra/20 border-2 border-terra/40 z-0 hidden sm:block"></div>
+              <!-- stars around photo -->
+              <span class="absolute -top-8 -left-2 sm:-left-8 text-mustard text-3xl sm:text-4xl z-20">✦</span>
+              <span class="absolute top-10 -right-6 sm:-right-10 text-terra text-2xl z-20">✦</span>
+              <span class="absolute -bottom-2 right-8 text-mustard text-2xl z-20">✦</span>
+
+              <div class="relative z-10 border-2 border-ink bg-cream/10 aspect-[4/5] overflow-hidden shadow-hard">
+                <img src="images/hero-photo.jpeg" data-i18n-alt="hero.photoAlt" alt="Portrait of Hanna Maranatha in campus almamater jacket" class="w-full h-full object-cover object-top grayscale-[10%] contrast-[1.02]" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+                <div class="img-fallback absolute inset-0 hidden">
+                  <div class="text-center px-6">
+                    <div class="text-4xl mb-3 text-mustard">✦</div>
+                    <p data-i18n="hero.photoFallback">Hero Photo</p>
+                    <p class="text-[10px] mt-1 normal-case tracking-normal opacity-70">images/hero-photo.jpeg</p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- name plate -->
+              <div class="absolute -bottom-5 left-4 sm:left-6 z-20 bg-cream text-ink border-2 border-ink px-5 py-3 shadow-[4px_4px_0px_#111111]">
+                <p class="font-editorial text-xl sm:text-2xl font-bold leading-none">Hanna Maranatha</p>
+                <p class="text-[11px] font-bold tracking-[0.2em] uppercase mt-1 text-forest">Simbolon</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: socials -->
+          <div class="lg:col-span-3 order-3 flex lg:justify-end reveal">
+            <div class="lg:text-right pb-2 lg:pb-10">
+              <p class="section-tag text-cream/60 mb-5 justify-start lg:justify-end">
+                <span class="text-terra">✦</span> <span data-i18n="hero.connect">Let's connect</span>
+              </p>
+              <ul class="space-y-4">
+                <li>
+                  <a href="https://github.com/Hanna0718" target="_blank" rel="noopener noreferrer" class="group inline-flex items-center gap-3 text-cream hover:text-mustard transition-colors">
+                    <span class="w-10 h-10 rounded-full border border-cream/30 flex items-center justify-center group-hover:border-mustard group-hover:bg-mustard/10 transition-all">
+                      <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2.17c-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a10.98 10.98 0 0 1 5.78 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.58.24 2.75.12 3.04.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+                    </span>
+                    <span class="font-semibold text-sm tracking-wide">GitHub</span>
+                    <span class="text-cream/40 group-hover:text-mustard transition-colors">↗</span>
+                  </a>
+                </li>
+                <li>
+                  <a href="https://www.instagram.com/hana.are.hana?gwpx=MW1td3c1b29wendwcQ==" target="_blank" rel="noopener noreferrer" class="group inline-flex items-center gap-3 text-cream hover:text-mustard transition-colors">
+                    <span class="w-10 h-10 rounded-full border border-cream/30 flex items-center justify-center group-hover:border-mustard group-hover:bg-mustard/10 transition-all">
+                      <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 2h9A5.5 5.5 0 0 1 22 7.5v9a5.5 5.5 0 0 1-5.5 5.5h-9A5.5 5.5 0 0 1 2 16.5v-9A5.5 5.5 0 0 1 7.5 2Zm0 2A3.5 3.5 0 0 0 4 7.5v9A3.5 3.5 0 0 0 7.5 20h9a3.5 3.5 0 0 0 3.5-3.5v-9A3.5 3.5 0 0 0 16.5 4h-9Zm10.25 1.5a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5ZM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z"/></svg>
+                    </span>
+                    <span class="font-semibold text-sm tracking-wide">Instagram</span>
+                    <span class="text-cream/40 group-hover:text-mustard transition-colors">↗</span>
+                  </a>
+                </li>
+                <li>
+                  <a href="https://www.linkedin.com/in/hanna-maranatha" target="_blank" rel="noopener noreferrer" class="group inline-flex items-center gap-3 text-cream hover:text-mustard transition-colors">
+                    <span class="w-10 h-10 rounded-full border border-cream/30 flex items-center justify-center group-hover:border-mustard group-hover:bg-mustard/10 transition-all">
+                      <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.94 8.5A1.56 1.56 0 1 1 6.95 5.4a1.56 1.56 0 0 1-.01 3.1ZM5.6 9.75h2.68V19H5.6V9.75ZM9.98 9.75h2.57v1.26h.04c.36-.68 1.24-1.4 2.56-1.4 2.74 0 3.25 1.8 3.25 4.15V19h-2.68v-4.64c0-1.11-.02-2.53-1.54-2.53-1.55 0-1.79 1.2-1.79 2.45V19H9.98V9.75Z"/></svg>
+                    </span>
+                    <span class="font-semibold text-sm tracking-wide">LinkedIn</span>
+                    <span class="text-cream/40 group-hover:text-mustard transition-colors">↗</span>
+                  </a>
+                </li>
+                <li>
+                  <a href="https://vt.tiktok.com/ZSGT5yQMB/" target="_blank" rel="noopener noreferrer" class="group inline-flex items-center gap-3 text-cream hover:text-mustard transition-colors">
+                    <span class="w-10 h-10 rounded-full border border-cream/30 flex items-center justify-center group-hover:border-mustard group-hover:bg-mustard/10 transition-all">
+                      <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07Z"/></svg>
+                    </span>
+                    <span class="font-semibold text-sm tracking-wide">TikTok</span>
+                    <span class="text-cream/40 group-hover:text-mustard transition-colors">↗</span>
+                  </a>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom strip -->
+    <div class="relative h-16 sm:h-20 bg-ink border-t-2 border-ink flex items-center overflow-hidden">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 w-full flex items-center justify-between gap-4">
+        <div class="flex items-center gap-4 sm:gap-6 text-cream/70 text-[11px] sm:text-xs font-bold tracking-[0.2em] uppercase">
+          <span data-i18n="hero.stripWeb" class="hidden sm:inline">Web Development</span>
+          <span class="text-mustard hidden sm:inline">✦</span>
+          <span>REST API</span>
+          <span class="text-mustard">✦</span>
+          <span>IoT</span>
+          <span class="text-mustard hidden md:inline">✦</span>
+          <span data-i18n="hero.stripDss" class="hidden md:inline">DSS &amp; Smart Solutions</span>
+        </div>
+        <span data-i18n="hero.since" class="text-cream/30 text-xs font-semibold tracking-widest hidden sm:block">EST. 2025</span>
+      </div>
+    </div>
+
+    <!-- Scroll down button -->
+    <a href="#about" data-i18n-aria="hero.scrollAria" aria-label="Scroll down to About section" class="scroll-btn absolute left-1/2 bottom-16 sm:bottom-20 z-30 w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-mustard text-ink border-2 border-ink flex flex-col items-center justify-center gap-1 shadow-[4px_4px_0px_#111111] hover:bg-[#f7c04a] transition-colors">
+      <span data-i18n-html="hero.scroll" class="text-[10px] sm:text-[11px] font-extrabold tracking-[0.18em] uppercase leading-tight text-center">Scroll<br/>down</span>
+      <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14m0 0 5-5m-5 5-5-5"/>
+      </svg>
+    </a>
+  </section>  <!-- ==================== ABOUT & CONTACT ==================== -->
+  <section id="about" class="relative bg-cream text-ink pt-24 sm:pt-28 pb-20 sm:pb-24 overflow-hidden">
+    <div class="absolute top-10 right-6 sm:right-16 text-terra/15 text-7xl sm:text-9xl font-editorial font-black select-none pointer-events-none">01</div>
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-start">
+        <!-- Left: intro -->
+        <div class="lg:col-span-7 reveal">
+          <div class="section-tag text-forest mb-5">
+            <span class="text-terra text-lg">✦</span>
+            <span data-i18n="about.tag">About me</span>
+          </div>
+          <h2 class="font-editorial text-5xl sm:text-6xl lg:text-7xl font-black leading-[0.95] tracking-tight text-ink">
+            <span data-i18n="about.hello">Hello,</span> <br/>
+            <span class="relative inline-block">
+              <span data-i18n="about.intro">I'm Hanna!</span>
+              <span class="absolute -bottom-1 left-0 w-full h-3 bg-mustard/50 -z-0"></span>
+            </span>
+          </h2>
+          <p data-i18n-html="about.bio" class="mt-8 text-lg sm:text-xl leading-relaxed text-ink/80 max-w-2xl">
+            I'm an <span class="font-semibold text-ink">Informatics student</span> at <span class="font-semibold text-ink">Universitas Hayam Wuruk Perbanas</span> in Surabaya, passionate about building meaningful digital products. I enjoy exploring web development, REST APIs, IoT prototypes, decision support systems, and organizational leadership&mdash;turning ideas into smart, useful solutions.
+          </p>
+
+          <div class="mt-8 flex flex-wrap items-center gap-4">
+            <a href="mailto:hannamaranatha308@gmail.com" class="inline-flex items-center gap-3 bg-terra text-cream font-bold px-7 py-3.5 rounded-full border-2 border-ink shadow-[4px_4px_0px_#111111] hover:-translate-y-0.5 hover:shadow-[6px_6px_0px_#111111] transition-all duration-200">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 0 1-2.25 2.25h-15a2.25 2.25 0 0 1-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25m19.5 0v.243a2.25 2.25 0 0 1-1.07 1.916l-7.5 4.615a2.25 2.25 0 0 1-2.36 0L3.32 8.91a2.25 2.25 0 0 1-1.07-1.916V6.75"/>
+              </svg>
+              <span>hannamaranatha308@gmail.com</span>
+            </a>
+            <div class="flex items-center gap-2 text-sm font-semibold text-ink/60">
+              <span class="text-mustard text-lg">✦</span>
+              <span data-i18n="about.open">Open for collaboration &amp; learning</span>
+            </div>
+          </div>
+
+          <div class="mt-10 grid grid-cols-2 sm:grid-cols-3 gap-5 max-w-xl">
+            <div class="border-t-2 border-ink pt-4">
+              <p class="font-editorial text-3xl font-bold text-forest">2025</p>
+              <p data-i18n="about.stat1" class="text-sm text-ink/70 mt-1 font-medium">Started Informatics journey</p>
+            </div>
+            <div class="border-t-2 border-ink pt-4">
+              <p class="font-editorial text-3xl font-bold text-forest">4+</p>
+              <p data-i18n="about.stat2" class="text-sm text-ink/70 mt-1 font-medium">Featured projects built</p>
+            </div>
+            <div class="border-t-2 border-ink pt-4 col-span-2 sm:col-span-1">
+              <p class="font-editorial text-3xl font-bold text-forest">∞</p>
+              <p data-i18n="about.stat3" class="text-sm text-ink/70 mt-1 font-medium">Curiosity to keep growing</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: photo + contact card -->
+        <div class="lg:col-span-5 reveal">
+          <div class="relative max-w-md mx-auto lg:ml-auto lg:mr-0">
+            <!-- green backdrop -->
+            <div class="absolute top-6 -left-5 sm:-left-6 w-full h-[78%] bg-forest border-2 border-ink z-0"></div>
+            <!-- photo -->
+            <div class="relative z-10 border-2 border-ink bg-cream aspect-[4/5] overflow-hidden shadow-hard">
+              <img src="images/about-photo.jpg" data-i18n-alt="about.photoAlt" alt="Hanna Maranatha at Rutin Perdana event" class="w-full h-full object-cover object-center" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+              <div class="img-fallback absolute inset-0 hidden">
+                <div class="text-center px-6">
+                  <div class="text-4xl mb-3 text-terra">✦</div>
+                  <p data-i18n="about.photoFallback">About Photo</p>
+                  <p class="text-[10px] mt-1 normal-case tracking-normal opacity-70">images/about-photo.jpg</p>
+                </div>
+              </div>
+            </div>
+            <!-- floating badges -->
+            <div class="absolute top-5 -right-3 sm:-right-5 z-20 bg-mustard text-ink text-xs font-extrabold tracking-wide px-4 py-2 rounded-full border-2 border-ink shadow-[3px_3px_0px_#111111] rotate-3">
+              Surabaya, ID
+            </div>
+            <div class="absolute bottom-36 -left-3 sm:-left-8 z-20 bg-mustard text-ink text-xs font-extrabold tracking-wide px-4 py-2 rounded-full border-2 border-ink shadow-[3px_3px_0px_#111111] -rotate-3">
+              <span data-i18n="about.badgeMajor">Informatics</span>
+            </div>
+          </div>
+
+          <!-- Contact card -->
+          <div class="relative z-20 mt-6 max-w-md mx-auto lg:ml-auto lg:mr-0 bg-ink text-cream border-2 border-ink p-6 sm:p-7 shadow-hard">
+            <div class="flex items-center justify-between gap-4 mb-5">
+              <h3 data-i18n="contact.title" class="font-editorial text-2xl font-bold">Contact</h3>
+              <span class="text-mustard text-2xl">✦</span>
+            </div>
+            <ul class="space-y-4 text-sm">
+              <li class="flex items-start gap-3">
+                <span class="mt-0.5 text-mustard flex-shrink-0">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"/><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z"/></svg>
+                </span>
+                <div>
+                  <p data-i18n="contact.locationLabel" class="text-cream/55 text-[11px] font-bold tracking-[0.16em] uppercase mb-0.5">Location</p>
+                  <p data-i18n="contact.location" class="text-cream/90 leading-relaxed">Surabaya, East Java, Indonesia</p>
+                </div>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="mt-0.5 text-mustard flex-shrink-0">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 0 1-2.25 2.25h-15a2.25 2.25 0 0 1-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25m19.5 0v.243a2.25 2.25 0 0 1-1.07 1.916l-7.5 4.615a2.25 2.25 0 0 1-2.36 0L3.32 8.91a2.25 2.25 0 0 1-1.07-1.916V6.75"/></svg>
+                </span>
+                <div>
+                  <p class="text-cream/55 text-[11px] font-bold tracking-[0.16em] uppercase mb-0.5">Email</p>
+                  <a href="mailto:hannamaranatha308@gmail.com" class="text-cream/90 hover:text-mustard transition-colors break-all underline decoration-cream/20 underline-offset-4">hannamaranatha308@gmail.com</a>
+                </div>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="mt-0.5 text-mustard flex-shrink-0">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 0 0 2.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 0 1-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 0 0-1.091-.852H4.5A2.25 2.25 0 0 0 2.25 4.5v2.25Z"/></svg>
+                </span>
+                <div>
+                  <p data-i18n="contact.phoneLabel" class="text-cream/55 text-[11px] font-bold tracking-[0.16em] uppercase mb-0.5">Phone / WhatsApp</p>
+                  <a href="https://wa.me/6283190626047" target="_blank" rel="noopener noreferrer" class="text-cream/90 hover:text-mustard transition-colors underline decoration-cream/20 underline-offset-4">+62 831-9062-6047</a>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- ==================== RESUME / EXPERIENCE ==================== -->
+  <section id="experience" class="relative bg-forest text-cream py-20 sm:py-24 overflow-hidden grain">
+    <!-- Background decorative RESUME text -->
+    <div class="absolute inset-0 pointer-events-none select-none overflow-hidden" aria-hidden="true">
+      <div data-i18n="resume.decor" class="absolute top-8 -left-4 font-editorial font-black resume-bg-text outline-text-cream opacity-70">RESUME</div>
+      <div data-i18n="resume.decor" class="absolute bottom-10 -right-4 font-editorial font-black resume-bg-text outline-text-cream opacity-40">RESUME</div>
+    </div>
+    <!-- Decorative stars -->
+    <span class="absolute top-16 right-10 text-mustard text-3xl opacity-70 hidden md:block">✦</span>
+    <span class="absolute bottom-24 left-10 text-terra text-2xl opacity-70 hidden md:block">✦</span>
+
+    <div class="relative max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
+      <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-12 reveal">
+        <div>
+          <div class="section-tag text-mustard mb-4">
+            <span class="text-terra text-lg">✦</span>
+            <span data-i18n="resume.tag">The Resume</span>
+          </div>
+          <h2 class="font-editorial text-4xl sm:text-5xl lg:text-6xl font-black leading-[0.95] tracking-tight">
+            <span data-i18n="resume.heading1">Education, experience</span> <br class="hidden sm:block"/><span data-i18n="resume.heading2" class="text-mustard">&amp; skills.</span>
+          </h2>
+        </div>
+        <p data-i18n="resume.intro" class="text-cream/75 max-w-md text-base leading-relaxed md:text-right">
+          A snapshot of my academic journey, organizational involvement, and the tools I use to build thoughtful digital solutions.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+        <!-- LEFT COLUMN -->
+        <div class="lg:col-span-7 space-y-8">
+          <!-- Education -->
+          <div class="reveal">
+            <div class="flex items-center gap-3 mb-5">
+              <span class="w-9 h-9 rounded-full border-2 border-mustard text-mustard flex items-center justify-center text-sm">✦</span>
+              <h3 data-i18n="edu.title" class="font-editorial text-3xl sm:text-4xl font-bold">Education</h3>
+            </div>
+            <div class="bg-cream text-ink border-2 border-ink p-6 sm:p-7 shadow-hard">
+              <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3">
+                <div>
+                  <p data-i18n="edu.period" class="inline-flex items-center bg-forest text-cream text-[11px] font-extrabold tracking-[0.14em] uppercase px-3 py-1.5 rounded-full border border-ink mb-4">2025 &ndash; Present</p>
+                  <h4 class="font-editorial text-2xl sm:text-3xl font-bold leading-tight">Universitas Hayam Wuruk Perbanas</h4>
+                  <p class="mt-2 text-ink/75 font-medium text-base"><span data-i18n="edu.degree">B.Sc. Informatics</span> <span class="text-ink/40 mx-2">|</span> Surabaya</p>
+                </div>
+                <div class="flex-shrink-0 w-12 h-12 rounded-full bg-mustard/20 border-2 border-ink flex items-center justify-center text-forest">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4.26 10.147a60.438 60.438 0 0 0-.491 6.347A48.62 48.62 0 0 1 12 20.904a48.62 48.62 0 0 1 8.232-4.41 60.46 60.46 0 0 0-.491-6.347m-15.482 0a50.636 50.636 0 0 0-2.658-.813A59.906 59.906 0 0 1 12 3.493a59.903 59.903 0 0 1 10.399 5.84c-.896.248-1.783.52-2.658.814m-15.482 0A50.717 50.717 0 0 1 12 13.489a50.702 50.702 0 0 1 7.74-3.342M6.75 15a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Zm0 0v-3.675A55.378 55.378 0 0 1 12 8.443m-7.007 11.55A5.981 5.981 0 0 0 6.75 15.75v-1.5"/>
+                  </svg>
+                </div>
+              </div>
+              <p data-i18n="edu.desc" class="mt-5 text-sm leading-relaxed text-ink/70 border-t border-ink/15 pt-4">
+                Building a strong foundation in software development, data, systems thinking, and practical problem-solving through coursework and hands-on projects.
+              </p>
+            </div>
+          </div>
+
+          <!-- Experience & Organizations -->
+          <div class="reveal">
+            <div class="flex items-center gap-3 mb-5">
+              <span class="w-9 h-9 rounded-full border-2 border-mustard text-mustard flex items-center justify-center text-sm">✦</span>
+              <h3 data-i18n="exp.title" class="font-editorial text-3xl sm:text-4xl font-bold text-cream">Experience &amp; Organizations</h3>
+            </div>
+
+            <div class="bg-mustard text-ink border-2 border-ink p-6 sm:p-7 shadow-hard">
+              <div class="space-y-6">
+                <!-- Item 1 -->
+                <div class="grid grid-cols-[auto,1fr] gap-4">
+                  <div class="pt-1">
+                    <span class="inline-block w-3 h-3 rounded-full bg-ink mt-1.5"></span>
+                  </div>
+                  <div class="pb-6 border-b border-ink/20">
+                    <div class="flex flex-wrap items-center gap-2 mb-2">
+                      <span data-i18n="exp.active" class="bg-ink text-mustard text-[10px] font-extrabold tracking-[0.14em] uppercase px-2.5 py-1 rounded-full">Active</span>
+                      <span class="text-xs font-bold text-ink/65 tracking-wide uppercase">UPKM KOMTIF, UHW Perbanas</span>
+                    </div>
+                    <h4 class="font-editorial text-xl sm:text-2xl font-bold leading-snug">Divisi Rutin x KSK</h4>
+                    <p data-i18n="exp.1.desc" class="mt-2 text-sm leading-relaxed text-ink/80">
+                      Managing routine organizational programs and actively contributing to campus event committees.
+                    </p>
+                  </div>
+                </div>
+
+                <!-- Item 2 -->
+                <div class="grid grid-cols-[auto,1fr] gap-4">
+                  <div class="pt-1">
+                    <span class="inline-block w-3 h-3 rounded-full bg-ink/70 mt-1.5"></span>
+                  </div>
+                  <div class="pb-6 border-b border-ink/20">
+                    <div class="flex flex-wrap items-center gap-2 mb-2">
+                      <span data-i18n="exp.date.dec" class="bg-ink/10 text-ink text-[10px] font-extrabold tracking-[0.14em] uppercase px-2.5 py-1 rounded-full border border-ink/20">Dec 2026</span>
+                    </div>
+                    <h4 data-i18n="exp.2.role" class="font-editorial text-xl sm:text-2xl font-bold leading-snug">Master of Ceremonies (MC)</h4>
+                    <p class="mt-1 text-sm font-semibold text-ink/70">Pembinaan Rutin UPKM KOMTIF</p>
+                    <p data-i18n="exp.2.desc" class="mt-2 text-sm leading-relaxed text-ink/80">
+                      Led the event flow on 12 December 2026, engaging participants and ensuring the routine mentoring session ran smoothly and on schedule.
+                    </p>
+                  </div>
+                </div>
+
+                <!-- Item 3 -->
+                <div class="grid grid-cols-[auto,1fr] gap-4">
+                  <div class="pt-1">
+                    <span class="inline-block w-3 h-3 rounded-full bg-ink/70 mt-1.5"></span>
+                  </div>
+                  <div class="pb-6 border-b border-ink/20">
+                    <div class="flex flex-wrap items-center gap-2 mb-2">
+                      <span class="bg-ink/10 text-ink text-[10px] font-extrabold tracking-[0.14em] uppercase px-2.5 py-1 rounded-full border border-ink/20">Nov 2026</span>
+                    </div>
+                    <h4 data-i18n="exp.3.role" class="font-editorial text-xl sm:text-2xl font-bold leading-snug">Event Chair (Ketua Pelaksana)</h4>
+                    <p class="mt-1 text-sm font-semibold text-ink/70">Pembinaan Rutin UPKM KOMTIF</p>
+                    <p data-i18n="exp.3.desc" class="mt-2 text-sm leading-relaxed text-ink/80">
+                      Led the planning, team coordination, and end-to-end execution of the routine mentoring session, ensuring all schedules, logistics, and participant activities ran smoothly.
+                    </p>
+                  </div>
+                </div>
+
+                <!-- Item 4 -->
+                <div class="grid grid-cols-[auto,1fr] gap-4">
+                  <div class="pt-1">
+                    <span class="inline-block w-3 h-3 rounded-full bg-ink/70 mt-1.5"></span>
+                  </div>
+                  <div class="pb-6 border-b border-ink/20">
+                    <div class="flex flex-wrap items-center gap-2 mb-2">
+                      <span class="bg-ink/10 text-ink text-[10px] font-extrabold tracking-[0.14em] uppercase px-2.5 py-1 rounded-full border border-ink/20">Sep 2026</span>
+                    </div>
+                    <h4 data-i18n="exp.4.role" class="font-editorial text-xl sm:text-2xl font-bold leading-snug">Public Relations Coordinator (Koor Humas)</h4>
+                    <p class="mt-1 text-sm font-semibold text-ink/70">Orsite BEM x UPKM KOMTIF</p>
+                    <p data-i18n="exp.4.desc" class="mt-2 text-sm leading-relaxed text-ink/80">
+                      Coordinated external and internal communications, managed participant outreach, and handled information distribution for the collaborative event.
+                    </p>
+                  </div>
+                </div>
+
+                <!-- Item 5 -->
+                <div class="grid grid-cols-[auto,1fr] gap-4">
+                  <div class="pt-1">
+                    <span class="inline-block w-3 h-3 rounded-full bg-ink/70 mt-1.5"></span>
+                  </div>
+                  <div class="pb-6 border-b border-ink/20">
+                    <div class="flex flex-wrap items-center gap-2 mb-2">
+                      <span class="bg-ink/10 text-ink text-[10px] font-extrabold tracking-[0.14em] uppercase px-2.5 py-1 rounded-full border border-ink/20">Jul 2026</span>
+                    </div>
+                    <h4 data-i18n="exp.5.role" class="font-editorial text-xl sm:text-2xl font-bold leading-snug">Publication &amp; Documentation Member (Pubdok)</h4>
+                    <p class="mt-1 text-sm font-semibold text-ink/70">Seminar Nasional Informatika</p>
+                    <p data-i18n="exp.5.desc" class="mt-2 text-sm leading-relaxed text-ink/80">
+                      Responsible for event documentation, capturing key moments, and supporting promotional and publication materials for the Informatics national seminar.
+                    </p>
+                  </div>
+                </div>
+
+                <!-- Item 6 -->
+                <div class="grid grid-cols-[auto,1fr] gap-4">
+                  <div class="pt-1">
+                    <span class="inline-block w-3 h-3 rounded-full bg-ink/70 mt-1.5"></span>
+                  </div>
+                  <div class="pb-6 border-b border-ink/20">
+                    <div class="flex flex-wrap items-center gap-2 mb-2">
+                      <span class="bg-ink/10 text-ink text-[10px] font-extrabold tracking-[0.14em] uppercase px-2.5 py-1 rounded-full border border-ink/20">Jul 2026</span>
+                    </div>
+                    <h4 data-i18n="exp.6.role" class="font-editorial text-xl sm:text-2xl font-bold leading-snug">Event Division Member (Divisi Acara)</h4>
+                    <p class="mt-1 text-sm font-semibold text-ink/70">Seminar Nasional UPKM KOMTIF</p>
+                    <p data-i18n="exp.6.desc" class="mt-2 text-sm leading-relaxed text-ink/80">
+                      Assisted in planning the rundown, coordinating speakers and stage logistics, and managing smooth execution during the national seminar.
+                    </p>
+                  </div>
+                </div>
+
+                <!-- Item 7 -->
+                <div class="grid grid-cols-[auto,1fr] gap-4">
+                  <div class="pt-1">
+                    <span class="inline-block w-3 h-3 rounded-full bg-ink/70 mt-1.5"></span>
+                  </div>
+                  <div>
+                    <div class="flex flex-wrap items-center gap-2 mb-2">
+                      <span class="bg-ink/10 text-ink text-[10px] font-extrabold tracking-[0.14em] uppercase px-2.5 py-1 rounded-full border border-ink/20">Jun 2026</span>
+                    </div>
+                    <h4 data-i18n="exp.7.role" class="font-editorial text-xl sm:text-2xl font-bold leading-snug">Secretariat &amp; Consumption / KSK Division Member (Divisi KSK)</h4>
+                    <p class="mt-1 text-sm font-semibold text-ink/70">Hima FTD x UPKM KOMTIF</p>
+                    <p data-i18n="exp.7.desc" class="mt-2 text-sm leading-relaxed text-ink/80">
+                      Supported administrative tasks, attendance management, and operational coordination for the collaborative campus program.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Org photo strip -->
+              <div class="mt-7 pt-6 border-t-2 border-ink/20">
+                <p class="text-[11px] font-extrabold tracking-[0.18em] uppercase text-ink/60 mb-4 flex items-center gap-2">
+                  <span class="text-ink">✦</span> <span data-i18n="exp.orgMoment">Organizational moments</span>
+                </p>
+                <div class="grid grid-cols-2 md:grid-cols-2 gap-3">
+                  <div class="img-zoom aspect-[4/3] border-2 border-ink overflow-hidden bg-cream/30">
+                    <img src="images/org-rutin.jpg" data-i18n-alt="exp.orgAlt1" alt="Group photo at Pembinaan Rutin Perdana UPKM KOMTIF 2026/2027" class="w-full h-full object-cover" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+                    <div class="img-fallback w-full h-full hidden text-[9px] p-2 text-center">Rutin</div>
+                  </div>
+                  <div class="img-zoom aspect-[4/3] border-2 border-ink overflow-hidden bg-cream/30">
+                    <img src="images/org-outdoor.jpg" data-i18n-alt="exp.orgAlt2" alt="Outdoor team group photo" class="w-full h-full object-cover" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+                    <div data-i18n="exp.orgFallback2" class="img-fallback w-full h-full hidden text-[9px] p-2 text-center">Outdoor</div>
+                  </div>
+                  <div class="img-zoom aspect-[4/3] border-2 border-ink overflow-hidden bg-cream/30">
+                    <img src="images/org-aula.jpg" data-i18n-alt="exp.orgAlt3" alt="Campus hall event group photo" class="w-full h-full object-cover" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+                    <div class="img-fallback w-full h-full hidden text-[9px] p-2 text-center">Aula</div>
+                  </div>
+                  <div class="img-zoom aspect-[4/3] border-2 border-ink overflow-hidden bg-cream/30">
+                    <img src="images/seminar-cyberfest.jpg" data-i18n-alt="exp.orgAlt4" alt="Dokumentasi Seminar Nasional Cyberfest 2026" class="w-full h-full object-cover" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+                    <div data-i18n="exp.orgFallback4" class="img-fallback w-full h-full hidden text-[9px] p-2 text-center">Cyberfest</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Tags -->
+              <div class="mt-6 flex flex-wrap gap-2.5">
+                <span data-i18n="exp.tag1" class="inline-flex items-center bg-ink text-cream text-xs font-bold px-4 py-2 rounded-full border border-ink">#WebDevelopment</span>
+                <span data-i18n="exp.tag2" class="inline-flex items-center bg-ink text-cream text-xs font-bold px-4 py-2 rounded-full border border-ink">#Leadership</span>
+                <span data-i18n="exp.tag3" class="inline-flex items-center bg-ink text-cream text-xs font-bold px-4 py-2 rounded-full border border-ink">#PublicSpeaking</span>
+                <span data-i18n="exp.tag4" class="inline-flex items-center bg-ink text-cream text-xs font-bold px-4 py-2 rounded-full border border-ink">#Adaptability</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT COLUMN -->
+        <div class="lg:col-span-5 space-y-8">
+          <!-- Technical Skills -->
+          <div class="reveal">
+            <div class="flex items-center gap-3 mb-5">
+              <span class="w-9 h-9 rounded-full border-2 border-mustard text-mustard flex items-center justify-center text-sm">✦</span>
+              <h3 data-i18n="skills.title" class="font-editorial text-3xl sm:text-4xl font-bold">Technical Skills</h3>
+            </div>
+            <div class="bg-cream text-ink border-2 border-ink p-6 sm:p-7 shadow-hard">
+              <div class="space-y-5">
+                <!-- Hardware & IoT -->
+                <div>
+                  <p class="text-[11px] font-extrabold tracking-[0.18em] uppercase text-ink/55 mb-3 flex items-center gap-2">
+                    <span class="text-terra">✦</span>
+                    <span data-i18n="skills.groupHardware">Hardware &amp; IoT</span>
+                  </p>
+                  <div class="flex flex-wrap gap-2">
+                    <span data-i18n="skills.iot" class="skill-badge inline-flex items-center px-3.5 py-2 rounded-full border-2 border-ink bg-forest text-cream text-xs font-bold">IoT</span>
+                    <span data-i18n="skills.arduino" class="skill-badge inline-flex items-center px-3.5 py-2 rounded-full border-2 border-ink bg-white text-ink text-xs font-bold">Arduino</span>
+                    <span data-i18n="skills.esp32" class="skill-badge inline-flex items-center px-3.5 py-2 rounded-full border-2 border-ink bg-mustard text-ink text-xs font-bold">ESP32</span>
+                    <span data-i18n="skills.sensors" class="skill-badge inline-flex items-center px-3.5 py-2 rounded-full border-2 border-ink bg-white text-ink text-xs font-bold">Sensors</span>
+                  </div>
+                </div>
+
+                <!-- Databases -->
+                <div class="pt-5 border-t border-ink/15">
+                  <p class="text-[11px] font-extrabold tracking-[0.18em] uppercase text-ink/55 mb-3 flex items-center gap-2">
+                    <span class="text-terra">✦</span>
+                    <span data-i18n="skills.groupDatabases">Databases</span>
+                  </p>
+                  <div class="flex flex-wrap gap-2">
+                    <span data-i18n="skills.mysql" class="skill-badge inline-flex items-center px-3.5 py-2 rounded-full border-2 border-ink bg-forest text-cream text-xs font-bold">MySQL</span>
+                    <span data-i18n="skills.sql" class="skill-badge inline-flex items-center px-3.5 py-2 rounded-full border-2 border-ink bg-white text-ink text-xs font-bold">SQL</span>
+                    <span data-i18n="skills.dbDesign" class="skill-badge inline-flex items-center px-3.5 py-2 rounded-full border-2 border-ink bg-white text-ink text-xs font-bold">Database Design</span>
+                  </div>
+                </div>
+
+                <!-- Web & Logic -->
+                <div class="pt-5 border-t border-ink/15">
+                  <p class="text-[11px] font-extrabold tracking-[0.18em] uppercase text-ink/55 mb-3 flex items-center gap-2">
+                    <span class="text-terra">✦</span>
+                    <span data-i18n="skills.groupWeb">Web &amp; Logic</span>
+                  </p>
+                  <div class="flex flex-wrap gap-2">
+                    <span data-i18n="skills.html" class="skill-badge inline-flex items-center px-3.5 py-2 rounded-full border-2 border-ink bg-white text-ink text-xs font-bold">HTML</span>
+                    <span data-i18n="skills.css" class="skill-badge inline-flex items-center px-3.5 py-2 rounded-full border-2 border-ink bg-white text-ink text-xs font-bold">CSS</span>
+                    <span data-i18n="skills.javascript" class="skill-badge inline-flex items-center px-3.5 py-2 rounded-full border-2 border-ink bg-mustard text-ink text-xs font-bold">JavaScript</span>
+                    <span data-i18n="skills.php" class="skill-badge inline-flex items-center px-3.5 py-2 rounded-full border-2 border-ink bg-terra text-cream text-xs font-bold">PHP</span>
+                  </div>
+                </div>
+
+                <!-- Tools & Deployment -->
+                <div class="pt-5 border-t border-ink/15">
+                  <p class="text-[11px] font-extrabold tracking-[0.18em] uppercase text-ink/55 mb-3 flex items-center gap-2">
+                    <span class="text-terra">✦</span>
+                    <span data-i18n="skills.groupTools">Tools &amp; Deployment</span>
+                  </p>
+                  <div class="flex flex-wrap gap-2">
+                    <span data-i18n="skills.git" class="skill-badge inline-flex items-center px-3.5 py-2 rounded-full border-2 border-ink bg-white text-ink text-xs font-bold">Git</span>
+                    <span data-i18n="skills.github" class="skill-badge inline-flex items-center px-3.5 py-2 rounded-full border-2 border-ink bg-forest text-cream text-xs font-bold">GitHub</span>
+                    <span data-i18n="skills.vercel" class="skill-badge inline-flex items-center px-3.5 py-2 rounded-full border-2 border-ink bg-white text-ink text-xs font-bold">Vercel</span>
+                    <span data-i18n="skills.xampp" class="skill-badge inline-flex items-center px-3.5 py-2 rounded-full border-2 border-ink bg-mustard text-ink text-xs font-bold">XAMPP</span>
+                    <span data-i18n="skills.vscode" class="skill-badge inline-flex items-center px-3.5 py-2 rounded-full border-2 border-ink bg-white text-ink text-xs font-bold">Vs Code</span>
+                    <span data-i18n="skills.wokwi" class="skill-badge inline-flex items-center px-3.5 py-2 rounded-full border-2 border-ink bg-forest text-cream text-xs font-bold">Wokwi</span>
+                    <span data-i18n="skills.canva" class="skill-badge inline-flex items-center px-3.5 py-2 rounded-full border-2 border-ink bg-white text-ink text-xs font-bold">Canva</span>
+                    <span data-i18n="skills.infinityfree" class="skill-badge inline-flex items-center px-3.5 py-2 rounded-full border-2 border-ink bg-terra text-cream text-xs font-bold">InfinityFree</span>
+                  </div>
+                </div>
+
+                <!-- AI & Productivity -->
+                <div class="pt-5 border-t border-ink/15">
+                  <p class="text-[11px] font-extrabold tracking-[0.18em] uppercase text-ink/55 mb-3 flex items-center gap-2">
+                    <span class="text-terra">✦</span>
+                    <span data-i18n="skills.groupAI">AI &amp; Productivity</span>
+                  </p>
+                  <div class="flex flex-wrap gap-2">
+                    <span data-i18n="skills.promptEngineering" class="skill-badge inline-flex items-center px-3.5 py-2 rounded-full border-2 border-ink bg-mustard text-ink text-xs font-bold">Prompt Engineering</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Language -->
+          <div class="reveal">
+            <div class="flex items-center gap-3 mb-5">
+              <span class="w-9 h-9 rounded-full border-2 border-mustard text-mustard flex items-center justify-center text-sm">✦</span>
+              <h3 data-i18n="lang.title" class="font-editorial text-3xl sm:text-4xl font-bold">Language</h3>
+            </div>
+            <div class="bg-cream text-ink border-2 border-ink p-6 sm:p-7 shadow-hard">
+              <div class="space-y-5">
+                <div class="flex items-center justify-between gap-4">
+                  <div>
+                    <p data-i18n="lang.idName" class="font-editorial text-2xl font-bold">Indonesian</p>
+                    <p data-i18n="lang.idDesc" class="text-sm text-ink/60 mt-0.5">Native proficiency</p>
+                  </div>
+                  <span data-i18n="lang.idLevel" class="px-4 py-2 rounded-full bg-forest text-cream text-xs font-extrabold tracking-wide border-2 border-ink">Native</span>
+                </div>
+                <div class="h-px bg-ink/15"></div>
+                <div class="flex items-center justify-between gap-4">
+                  <div>
+                    <p data-i18n="lang.enName" class="font-editorial text-2xl font-bold">English</p>
+                    <p data-i18n="lang.enDesc" class="text-sm text-ink/60 mt-0.5">Professional working communication</p>
+                  </div>
+                  <span data-i18n="lang.enLevel" class="px-4 py-2 rounded-full bg-mustard text-ink text-xs font-extrabold tracking-wide border-2 border-ink">Intermediate</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Small personal note card -->
+          <div class="reveal bg-ink/20 border-2 border-cream/20 p-6 backdrop-blur-[1px]">
+            <div class="flex items-start gap-4">
+              <span class="text-mustard text-2xl leading-none mt-1">✦</span>
+              <div>
+                <p data-i18n="note.title" class="font-editorial text-xl font-semibold text-cream">Always learning, always building.</p>
+                <p data-i18n="note.desc" class="mt-2 text-sm leading-relaxed text-cream/75">I love combining logic, creativity, and teamwork to create solutions that feel both useful and human.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- ==================== PROJECTS ==================== -->
+  <section id="projects" class="relative bg-cream text-ink py-20 sm:py-24 overflow-hidden">
+    <div data-i18n="projects.decor" class="absolute top-8 left-6 sm:left-12 font-editorial font-black text-[5rem] sm:text-[8rem] leading-none text-ink/[0.04] select-none pointer-events-none">WORK</div>
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 relative">
+      <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-12 reveal">
+        <div>
+          <div class="section-tag text-forest mb-4">
+            <span class="text-terra text-lg">✦</span>
+            <span data-i18n="projects.tag">Featured Projects</span>
+          </div>
+          <h2 class="font-editorial text-4xl sm:text-5xl lg:text-6xl font-black leading-[0.95] tracking-tight">
+            <span data-i18n="projects.heading1">Selected works</span> <br class="hidden sm:block"/><span data-i18n="projects.heading2" class="text-forest">&amp; explorations.</span>
+          </h2>
+        </div>
+        <p data-i18n="projects.intro" class="text-ink/70 max-w-md text-base leading-relaxed md:text-right">
+          Selected academic projects and hardware/software prototypes that reflect how I learn by building.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-7 lg:gap-8">
+        <!-- Project 1: SPK UKM TOPSIS -->
+        <article class="project-card group bg-forest text-cream border-2 border-ink shadow-hard lift reveal">
+          <div class="img-zoom aspect-video border-b-2 border-ink overflow-hidden bg-cream/10 relative">
+            <img src="images/project-spk.png" data-i18n-alt="projects.p1Alt" alt="SPK UKM TOPSIS dashboard screenshot" class="w-full h-full object-cover" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+            <div class="img-fallback absolute inset-0 hidden">
+              <div class="text-center px-4">
+                <p>SPK UKM (TOPSIS)</p>
+                <p class="text-[10px] mt-1 normal-case tracking-normal opacity-70">images/project-spk.png</p>
+              </div>
+            </div>
+            <div data-i18n="projects.p1Badge" class="absolute top-4 left-4 bg-mustard text-ink text-[10px] font-extrabold tracking-[0.14em] uppercase px-3 py-1.5 rounded-full border-2 border-ink">Decision Support</div>
+          </div>
+          <div class="p-6 sm:p-7">
+            <div class="flex items-start justify-between gap-4">
+              <div>
+                <p data-i18n="projects.p1Cat" class="text-mustard text-[11px] font-extrabold tracking-[0.18em] uppercase mb-2">01 / Decision Support System</p>
+                <h3 class="font-editorial text-3xl font-bold text-mustard leading-tight">SPK UKM (TOPSIS)</h3>
+              </div>
+              <span class="text-terra text-2xl flex-shrink-0">✦</span>
+            </div>
+            <p data-i18n="projects.p1Desc" class="mt-4 text-cream/80 text-sm sm:text-base leading-relaxed">
+              A decision support system dashboard for selecting routine UKM event venues using the TOPSIS method, complete with weighted criteria, scoring, and ranking reports to support better decisions.
+            </p>
+            <div class="mt-5 flex flex-wrap gap-2">
+              <span class="px-3 py-1.5 rounded-full border border-cream/25 bg-cream/5 text-[11px] font-semibold text-cream/90">SPK</span>
+              <span class="px-3 py-1.5 rounded-full border border-cream/25 bg-cream/5 text-[11px] font-semibold text-cream/90">TOPSIS</span>
+              <span data-i18n="projects.p1Tag3" class="px-3 py-1.5 rounded-full border border-cream/25 bg-cream/5 text-[11px] font-semibold text-cream/90">Web App</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 2: IoT Smart Parking System Prototype -->
+        <article class="project-card group bg-forest text-cream border-2 border-ink shadow-hard lift reveal">
+          <div class="img-zoom aspect-video border-b-2 border-ink overflow-hidden bg-cream/10 relative">
+            <img src="images/project-iot.jpeg" data-i18n-alt="projects.p2Alt" alt="IoT smart parking system prototype with real-time slot detection sensors and digital monitoring interface" class="w-full h-full object-cover" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+            <div class="img-fallback absolute inset-0 hidden">
+              <div class="text-center px-4">
+                <p data-i18n="projects.p2Fallback">IoT Smart Parking System</p>
+                <p class="text-[10px] mt-1 normal-case tracking-normal opacity-70">images/project-iot.jpeg</p>
+              </div>
+            </div>
+            <div data-i18n="projects.p2Badge" class="absolute top-4 left-4 bg-terra text-cream text-[10px] font-extrabold tracking-[0.14em] uppercase px-3 py-1.5 rounded-full border-2 border-ink">Prototype</div>
+          </div>
+          <div class="p-6 sm:p-7">
+            <div class="flex items-start justify-between gap-4">
+              <div>
+                <p data-i18n="projects.p2Cat" class="text-mustard text-[11px] font-extrabold tracking-[0.18em] uppercase mb-2">02 / Hardware &amp; Software</p>
+                <h3 data-i18n="projects.p2Title" class="font-editorial text-3xl font-bold text-mustard leading-tight">IoT Smart Parking System Prototype</h3>
+              </div>
+              <span class="text-terra text-2xl flex-shrink-0">✦</span>
+            </div>
+            <p data-i18n="projects.p2Desc" class="mt-4 text-cream/80 text-sm sm:text-base leading-relaxed">
+              Collaborative hardware and software prototype of an IoT-based smart parking system built with Arduino, featuring real-time parking slot detection sensors and a digital monitoring interface.
+            </p>
+            <div class="mt-5 flex flex-wrap gap-2">
+              <span data-i18n="projects.p2Tag1" class="px-3 py-1.5 rounded-full border border-cream/25 bg-cream/5 text-[11px] font-semibold text-cream/90">IoT</span>
+              <span data-i18n="projects.p2Tag2" class="px-3 py-1.5 rounded-full border border-cream/25 bg-cream/5 text-[11px] font-semibold text-cream/90">Arduino</span>
+              <span data-i18n="projects.p2Tag3" class="px-3 py-1.5 rounded-full border border-cream/25 bg-cream/5 text-[11px] font-semibold text-cream/90">Smart Parking</span>
+              <span data-i18n="projects.p2Tag4" class="px-3 py-1.5 rounded-full border border-cream/25 bg-cream/5 text-[11px] font-semibold text-cream/90">Hardware</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 3: Smart Mushroom -->
+        <article class="project-card group bg-forest text-cream border-2 border-ink shadow-hard lift reveal">
+          <div class="img-zoom aspect-video border-b-2 border-ink overflow-hidden bg-cream/10 relative">
+            <img src="images/smart-mushroom.jpg" data-i18n-alt="projects.p3Alt" alt="Smart Mushroom — IoT microcontroller, relay module, and water pump wiring for automated mushroom cultivation" class="w-full h-full object-cover" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+            <div class="img-fallback absolute inset-0 hidden">
+              <div class="text-center px-4">
+                <p data-i18n="projects.p3Fallback">Smart Mushroom</p>
+                <p class="text-[10px] mt-1 normal-case tracking-normal opacity-70">images/smart-mushroom.jpg</p>
+              </div>
+            </div>
+            <div data-i18n="projects.p3Badge" class="absolute top-4 left-4 bg-mustard text-ink text-[10px] font-extrabold tracking-[0.14em] uppercase px-3 py-1.5 rounded-full border-2 border-ink">Prototype</div>
+          </div>
+          <div class="p-6 sm:p-7">
+            <div class="flex items-start justify-between gap-4">
+              <div>
+                <p data-i18n="projects.p3Cat" class="text-mustard text-[11px] font-extrabold tracking-[0.18em] uppercase mb-2">03 / Hardware &amp; IoT</p>
+                <h3 data-i18n="projects.p3Title" class="font-editorial text-3xl font-bold text-mustard leading-tight">Smart Mushroom — Automated Mushroom Cultivation System</h3>
+              </div>
+              <span class="text-terra text-2xl flex-shrink-0">✦</span>
+            </div>
+            <p data-i18n="projects.p3Desc" class="mt-4 text-cream/80 text-sm sm:text-base leading-relaxed">
+              An IoT hardware prototype designed to automate mushroom cultivation care and environmental control using a microcontroller circuit, relay module, and an automated watering/pump system.
+            </p>
+            <div class="mt-5 flex flex-wrap gap-2">
+              <span data-i18n="projects.p3Tag1" class="px-3 py-1.5 rounded-full border border-cream/25 bg-cream/5 text-[11px] font-semibold text-cream/90">IoT</span>
+              <span data-i18n="projects.p3Tag2" class="px-3 py-1.5 rounded-full border border-cream/25 bg-cream/5 text-[11px] font-semibold text-cream/90">Hardware</span>
+              <span data-i18n="projects.p3Tag3" class="px-3 py-1.5 rounded-full border border-cream/25 bg-cream/5 text-[11px] font-semibold text-cream/90">Automation</span>
+              <span data-i18n="projects.p3Tag4" class="px-3 py-1.5 rounded-full border border-cream/25 bg-cream/5 text-[11px] font-semibold text-cream/90">Relay</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 4: SmartClass (Midterm Project) -->
+        <article class="project-card group bg-forest text-cream border-2 border-ink shadow-hard lift reveal">
+          <div class="img-zoom aspect-video border-b-2 border-ink overflow-hidden bg-cream/10 relative">
+            <img src="images/smartclass.png" data-i18n-alt="projects.p4Alt" alt="SmartClass — Wokwi ESP32 and DHT22 temperature monitoring simulation with relay-controlled fan" class="w-full h-full object-cover" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+            <div class="img-fallback absolute inset-0 hidden">
+              <div class="text-center px-4">
+                <p data-i18n="projects.p4Fallback">SmartClass</p>
+                <p class="text-[10px] mt-1 normal-case tracking-normal opacity-70">images/smartclass.png</p>
+              </div>
+            </div>
+            <div data-i18n="projects.p4Badge" class="absolute top-4 left-4 bg-terra text-cream text-[10px] font-extrabold tracking-[0.14em] uppercase px-3 py-1.5 rounded-full border-2 border-ink">Midterm Project</div>
+          </div>
+          <div class="p-6 sm:p-7">
+            <div class="flex items-start justify-between gap-4">
+              <div>
+                <p data-i18n="projects.p4Cat" class="text-mustard text-[11px] font-extrabold tracking-[0.18em] uppercase mb-2">04 / IoT Simulation &amp; Web (Wokwi)</p>
+                <h3 data-i18n="projects.p4Title" class="font-editorial text-3xl font-bold text-mustard leading-tight">SmartClass — Classroom Temperature Monitoring &amp; Control</h3>
+              </div>
+              <span class="text-terra text-2xl flex-shrink-0">✦</span>
+            </div>
+            <p data-i18n="projects.p4Desc" class="mt-4 text-cream/80 text-sm sm:text-base leading-relaxed">
+              A midterm project built with Wokwi simulation and a web interface using ESP32 and a DHT22 sensor to monitor room temperature and automatically control a fan via a relay module (32°C ON / 30°C OFF threshold) with LED indicators.
+            </p>
+            <div class="mt-5 flex flex-wrap gap-2">
+              <span data-i18n="projects.p4Tag1" class="px-3 py-1.5 rounded-full border border-cream/25 bg-cream/5 text-[11px] font-semibold text-cream/90">ESP32</span>
+              <span data-i18n="projects.p4Tag2" class="px-3 py-1.5 rounded-full border border-cream/25 bg-cream/5 text-[11px] font-semibold text-cream/90">DHT22</span>
+              <span data-i18n="projects.p4Tag3" class="px-3 py-1.5 rounded-full border border-cream/25 bg-cream/5 text-[11px] font-semibold text-cream/90">Wokwi</span>
+              <span data-i18n="projects.p4Tag4" class="px-3 py-1.5 rounded-full border border-cream/25 bg-cream/5 text-[11px] font-semibold text-cream/90">Relay</span>
+              <span data-i18n="projects.p4Tag5" class="px-3 py-1.5 rounded-full border border-cream/25 bg-cream/5 text-[11px] font-semibold text-cream/90">Web Monitoring</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 5: NetraGuide (Personal Project) -->
+        <article class="project-card group bg-forest text-cream border-2 border-ink shadow-hard lift reveal">
+          <div class="img-zoom aspect-video border-b-2 border-ink overflow-hidden bg-cream/10 relative">
+            <img src="images/netraguide.png" data-i18n-alt="projects.p5Alt" alt="NetraGuide — ESP32 and HC-SR04 smart cane prototype with buzzer and LED distance alerts" class="w-full h-full object-cover" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+            <div class="img-fallback absolute inset-0 hidden">
+              <div class="text-center px-4">
+                <p data-i18n="projects.p5Fallback">NetraGuide</p>
+                <p class="text-[10px] mt-1 normal-case tracking-normal opacity-70">images/netraguide.png</p>
+              </div>
+            </div>
+            <div data-i18n="projects.p5Badge" class="absolute top-4 left-4 bg-mustard text-ink text-[10px] font-extrabold tracking-[0.14em] uppercase px-3 py-1.5 rounded-full border-2 border-ink">Personal Project</div>
+          </div>
+          <div class="p-6 sm:p-7">
+            <div class="flex items-start justify-between gap-4">
+              <div>
+                <p data-i18n="projects.p5Cat" class="text-mustard text-[11px] font-extrabold tracking-[0.18em] uppercase mb-2">05 / Assistive IoT Prototype</p>
+                <h3 data-i18n="projects.p5Title" class="font-editorial text-3xl font-bold text-mustard leading-tight">NetraGuide — Smart Cane for the Visually Impaired</h3>
+              </div>
+              <span class="text-terra text-2xl flex-shrink-0">✦</span>
+            </div>
+            <p data-i18n="projects.p5Desc" class="mt-4 text-cream/80 text-sm sm:text-base leading-relaxed">
+              A personal project using ESP32 and an HC-SR04 ultrasonic sensor to assist visually impaired navigation. Features 4 distance alert zones (Safe &gt;150 cm, Caution 100–150 cm, Close 50–100 cm, Danger &lt;50 cm) with buzzer and LED (vibration motor simulation) feedback.
+            </p>
+            <div class="mt-5 flex flex-wrap gap-2">
+              <span data-i18n="projects.p5Tag1" class="px-3 py-1.5 rounded-full border border-cream/25 bg-cream/5 text-[11px] font-semibold text-cream/90">ESP32</span>
+              <span data-i18n="projects.p5Tag2" class="px-3 py-1.5 rounded-full border border-cream/25 bg-cream/5 text-[11px] font-semibold text-cream/90">HC-SR04</span>
+              <span data-i18n="projects.p5Tag3" class="px-3 py-1.5 rounded-full border border-cream/25 bg-cream/5 text-[11px] font-semibold text-cream/90">Ultrasonic</span>
+              <span data-i18n="projects.p5Tag4" class="px-3 py-1.5 rounded-full border border-cream/25 bg-cream/5 text-[11px] font-semibold text-cream/90">Assistive Tech</span>
+              <span data-i18n="projects.p5Tag5" class="px-3 py-1.5 rounded-full border border-cream/25 bg-cream/5 text-[11px] font-semibold text-cream/90">Wokwi</span>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- Bottom CTA -->
+      <div class="mt-14 reveal">
+        <div class="border-2 border-ink bg-mustard p-6 sm:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 shadow-hard">
+          <div class="flex items-start gap-4">
+            <span class="text-ink text-3xl leading-none mt-1">✦</span>
+            <div>
+              <h3 data-i18n="cta.title" class="font-editorial text-2xl sm:text-3xl font-bold text-ink">Let's build something meaningful.</h3>
+              <p data-i18n="cta.desc" class="mt-2 text-ink/75 text-sm sm:text-base max-w-xl">I'm always excited to learn, collaborate, and turn ideas into useful digital experiences.</p>
+            </div>
+          </div>
+          <a href="mailto:hannamaranatha308@gmail.com" class="inline-flex items-center gap-2 bg-ink text-cream font-bold px-7 py-3.5 rounded-full border-2 border-ink hover:bg-forest transition-colors duration-200 flex-shrink-0">
+            <span data-i18n="cta.btn">Say hello</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="bg-ink text-cream border-t-2 border-ink">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 py-10 sm:py-12">
+      <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
+        <div>
+          <div class="flex items-center gap-3 mb-3">
+            <span class="text-mustard text-2xl leading-none">✦</span>
+            <span class="font-editorial text-2xl font-bold">Hanna </span>
+          </div>
+          <p data-i18n="footer.desc" class="text-cream/60 text-sm leading-relaxed max-w-md">
+            Informatics student crafting web experiences, APIs, IoT prototypes, and smart digital solutions.
+          </p>
+        </div>
+
+        <div class="flex flex-col sm:flex-row items-start sm:items-center gap-5 sm:gap-8">
+          <div class="flex items-center gap-4">
+            <a href="https://github.com/Hanna0718" target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="w-10 h-10 rounded-full border border-cream/25 flex items-center justify-center text-cream/80 hover:text-mustard hover:border-mustard transition-colors">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2.17c-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a10.98 10.98 0 0 1 5.78 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.58.24 2.75.12 3.04.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+            </a>
+            <a href="https://www.instagram.com/hana.are.hana?gwpx=MW1td3c1b29wendwcQ==" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="w-10 h-10 rounded-full border border-cream/25 flex items-center justify-center text-cream/80 hover:text-mustard hover:border-mustard transition-colors">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 2h9A5.5 5.5 0 0 1 22 7.5v9a5.5 5.5 0 0 1-5.5 5.5h-9A5.5 5.5 0 0 1 2 16.5v-9A5.5 5.5 0 0 1 7.5 2Zm0 2A3.5 3.5 0 0 0 4 7.5v9A3.5 3.5 0 0 0 7.5 20h9a3.5 3.5 0 0 0 3.5-3.5v-9A3.5 3.5 0 0 0 16.5 4h-9Zm10.25 1.5a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5ZM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z"/></svg>
+            </a>
+            <a href="https://www.linkedin.com/in/hanna-maranatha" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="w-10 h-10 rounded-full border border-cream/25 flex items-center justify-center text-cream/80 hover:text-mustard hover:border-mustard transition-colors">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.94 8.5A1.56 1.56 0 1 1 6.95 5.4a1.56 1.56 0 0 1-.01 3.1ZM5.6 9.75h2.68V19H5.6V9.75ZM9.98 9.75h2.57v1.26h.04c.36-.68 1.24-1.4 2.56-1.4 2.74 0 3.25 1.8 3.25 4.15V19h-2.68v-4.64c0-1.11-.02-2.53-1.54-2.53-1.55 0-1.79 1.2-1.79 2.45V19H9.98V9.75Z"/></svg>
+            </a>
+            <a href="https://vt.tiktok.com/ZSGT5yQMB/" target="_blank" rel="noopener noreferrer" aria-label="TikTok" class="w-10 h-10 rounded-full border border-cream/25 flex items-center justify-center text-cream/80 hover:text-mustard hover:border-mustard transition-colors">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07Z"/></svg>
+            </a>
+          </div>
+          <a href="#home" class="inline-flex items-center gap-2 text-sm font-bold text-cream hover:text-mustard transition-colors group">
+            <span data-i18n="footer.top">Back to top</span>
+            <span class="inline-block transition-transform duration-200 group-hover:-translate-y-1">↑</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="mt-10 pt-6 border-t border-cream/15 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <p data-i18n="footer.copy" class="text-cream/55 text-sm">&copy; 2026 Hanna Maranatha . All rights reserved.</p>
+        <p class="text-cream/35 text-xs tracking-[0.14em] uppercase"><span data-i18n="footer.credit1">Designed with care</span> <span class="text-terra mx-1">✦</span> <span data-i18n="footer.credit2">Built with HTML, Tailwind &amp; JS</span></p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== SCRIPTS ==================== -->
+  <script>
+    // Mobile menu toggle
+    const menuBtn = document.getElementById('menuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const menuIcon = document.getElementById('menuIcon');
+
+    function setMenu(open) {
+      menuBtn.setAttribute('aria-expanded', String(open));
+      mobileMenu.classList.toggle('open', open);
+      menuIcon.innerHTML = open
+        ? '<path stroke-linecap="round" stroke-linejoin="round" d="M6 6l12 12M18 6 6 18"/>'
+        : '<path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16"/>';
+    }
+
+    menuBtn.addEventListener('click', () => {
+      const isOpen = menuBtn.getAttribute('aria-expanded') === 'true';
+      setMenu(!isOpen);
+    });
+
+    // Close mobile menu when clicking a nav link
+    document.querySelectorAll('.mobile-nav-link, #mobileMenu a[href^="#"]').forEach(link => {
+      link.addEventListener('click', () => setMenu(false));
+    });
+
+    // Close menu on Escape
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') setMenu(false);
+    });
+
+    // Reveal on scroll
+    const revealElements = document.querySelectorAll('.reveal');
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+    revealElements.forEach((el) => revealObserver.observe(el));
+
+    // Smooth anchor scrolling with sticky header offset
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        const targetId = this.getAttribute('href');
+        if (!targetId || targetId === '#') return;
+        const target = document.querySelector(targetId);
+        if (!target) return;
+        e.preventDefault();
+        const headerOffset = 88;
+        const top = target.getBoundingClientRect().top + window.scrollY - headerOffset;
+        window.scrollTo({ top: Math.max(top, 0), behavior: 'smooth' });
+        history.pushState(null, '', targetId);
+      });
+    });
+
+    // Language toggle (EN default, instant switch via data-i18n)
+    const i18n = {
+      en: {
+        'meta.title': 'Hanna Maranatha | Portfolio',
+        'meta.description': 'Portfolio of Hanna Maranatha  — Informatics student building web apps, REST APIs, IoT prototypes, and smart digital solutions.',
+        'nav.about': 'About me',
+        'nav.experience': 'Experience',
+        'nav.projects': 'Projects',
+        'nav.cta': 'Get in touch!',
+        'menu.open': 'Open menu',
+        'hero.wordmark': 'PORTFOLIO',
+        'hero.role': 'Informatics Student',
+        'hero.bio': 'Informatics student building web apps, REST APIs, IoT prototypes, and smart digital solutions.',
+        'hero.photoAlt': 'Portrait of Hanna Maranatha  in campus almamater jacket',
+        'hero.photoFallback': 'Hero Photo',
+        'hero.connect': "Let's connect",
+        'hero.stripWeb': 'Web Development',
+        'hero.stripDss': 'DSS & Smart Solutions',
+        'hero.since': 'EST. 2025',
+        'hero.scrollAria': 'Scroll down to About section',
+        'hero.scroll': 'Scroll<br/>down',
+        'about.tag': 'About me',
+        'about.hello': 'Hello,',
+        'about.intro': "I'm Hanna!",
+        'about.bio': 'I\'m an <span class="font-semibold text-ink">Informatics student</span> at <span class="font-semibold text-ink">Universitas Hayam Wuruk Perbanas</span> in Surabaya, passionate about building meaningful digital products. I enjoy exploring web development, REST APIs, IoT prototypes, decision support systems, and organizational leadership&mdash;turning ideas into smart, useful solutions.',
+        'about.open': 'Open for collaboration & learning',
+        'about.stat1': 'Started Informatics journey',
+        'about.stat2': 'Featured projects built',
+        'about.stat3': 'Curiosity to keep growing',
+        'about.photoAlt': 'Hanna Maranatha at Rutin Perdana event',
+        'about.photoFallback': 'About Photo',
+        'about.badgeMajor': 'Informatics',
+        'contact.title': 'Contact',
+        'contact.locationLabel': 'Location',
+        'contact.location': 'Surabaya, East Java, Indonesia',
+        'contact.phoneLabel': 'Phone / WhatsApp',
+        'resume.decor': 'RESUME',
+        'resume.tag': 'The Resume',
+        'resume.heading1': 'Education, experience',
+        'resume.heading2': '& skills.',
+        'resume.intro': 'A snapshot of my academic journey, organizational involvement, and the tools I use to build thoughtful digital solutions.',
+        'edu.title': 'Education',
+        'edu.period': '2025 – Present',
+        'edu.degree': 'B.Sc. Informatics',
+        'edu.desc': 'Building a strong foundation in software development, data, systems thinking, and practical problem-solving through coursework and hands-on projects.',
+        'exp.title': 'Experience & Organizations',
+        'exp.active': 'Active',
+        'exp.1.desc': 'Managing routine organizational programs and actively contributing to campus event committees.',
+        'exp.date.dec': 'Dec 2026',
+        'exp.2.role': 'Master of Ceremonies (MC)',
+        'exp.2.desc': 'Led the event flow on 12 December 2026, engaging participants and ensuring the routine mentoring session ran smoothly and on schedule.',
+        'exp.3.role': 'Event Chair (Ketua Pelaksana)',
+        'exp.3.desc': 'Led the planning, team coordination, and end-to-end execution of the routine mentoring session, ensuring all schedules, logistics, and participant activities ran smoothly.',
+        'exp.4.role': 'Public Relations Coordinator (Koor Humas)',
+        'exp.4.desc': 'Coordinated external and internal communications, managed participant outreach, and handled information distribution for the collaborative event.',
+        'exp.5.role': 'Publication & Documentation Member (Pubdok)',
+        'exp.5.desc': 'Responsible for event documentation, capturing key moments, and supporting promotional and publication materials for the Informatics national seminar.',
+        'exp.6.role': 'Event Division Member (Divisi Acara)',
+        'exp.6.desc': 'Assisted in planning the rundown, coordinating speakers and stage logistics, and managing smooth execution during the national seminar.',
+        'exp.7.role': 'Secretariat & Consumption / KSK Division Member (Divisi KSK)',
+        'exp.7.desc': 'Supported administrative tasks, attendance management, and operational coordination for the collaborative campus program.',
+        'exp.orgMoment': 'Organizational moments',
+        'exp.orgAlt1': 'Group photo at Pembinaan Rutin Perdana UPKM KOMTIF 2026/2027',
+        'exp.orgAlt2': 'Outdoor team group photo',
+        'exp.orgAlt3': 'Campus hall event group photo',
+        'exp.orgAlt4': 'Dokumentasi Seminar Nasional Cyberfest 2026',
+        'exp.orgFallback2': 'Outdoor',
+        'exp.orgFallback4': 'Cyberfest',
+        'exp.tag1': '#WebDevelopment',
+        'exp.tag2': '#Leadership',
+        'exp.tag3': '#PublicSpeaking',
+        'exp.tag4': '#Adaptability',
+        'skills.title': 'Technical Skills',
+        'skills.groupHardware': 'Hardware & IoT',
+        'skills.iot': 'IoT',
+        'skills.arduino': 'Arduino',
+        'skills.esp32': 'ESP32',
+        'skills.sensors': 'Sensors',
+        'skills.groupDatabases': 'Databases',
+        'skills.mysql': 'MySQL',
+        'skills.sql': 'SQL',
+        'skills.dbDesign': 'Database Design',
+        'skills.groupWeb': 'Web & Logic',
+        'skills.html': 'HTML',
+        'skills.css': 'CSS',
+        'skills.javascript': 'JavaScript',
+        'skills.php': 'PHP',
+        'skills.groupTools': 'Tools & Deployment',
+        'skills.git': 'Git',
+        'skills.github': 'GitHub',
+        'skills.vercel': 'Vercel',
+        'skills.xampp': 'XAMPP',
+        'skills.vscode': 'Vs Code',
+        'skills.wokwi': 'Wokwi',
+        'skills.canva': 'Canva',
+        'skills.infinityfree': 'InfinityFree',
+        'skills.groupAI': 'AI & Productivity',
+        'skills.promptEngineering': 'Prompt Engineering',
+        'lang.title': 'Language',
+        'lang.idName': 'Indonesian',
+        'lang.idDesc': 'Native proficiency',
+        'lang.idLevel': 'Native',
+        'lang.enName': 'English',
+        'lang.enDesc': 'Professional working communication',
+        'lang.enLevel': 'Intermediate',
+        'note.title': 'Always learning, always building.',
+        'note.desc': 'I love combining logic, creativity, and teamwork to create solutions that feel both useful and human.',
+        'projects.decor': 'WORK',
+        'projects.tag': 'Featured Projects',
+        'projects.heading1': 'Selected works',
+        'projects.heading2': '& explorations.',
+        'projects.intro': 'Selected academic projects and hardware/software prototypes that reflect how I learn by building.',
+        'projects.p1Alt': 'SPK UKM TOPSIS dashboard screenshot',
+        'projects.p1Badge': 'Decision Support',
+        'projects.p1Cat': '01 / Decision Support System',
+        'projects.p1Desc': 'A decision support system dashboard for selecting routine UKM event venues using the TOPSIS method, complete with weighted criteria, scoring, and ranking reports to support better decisions.',
+        'projects.p1Tag3': 'Web App',
+        'projects.p2Alt': 'IoT smart parking system prototype with real-time slot detection sensors and digital monitoring interface',
+        'projects.p2Fallback': 'IoT Smart Parking System',
+        'projects.p2Badge': 'Prototype',
+        'projects.p2Cat': '02 / Hardware & Software',
+        'projects.p2Title': 'IoT Smart Parking System Prototype',
+        'projects.p2Desc': 'Collaborative hardware and software prototype of an IoT-based smart parking system built with Arduino, featuring real-time parking slot detection sensors and a digital monitoring interface.',
+        'projects.p2Tag1': 'IoT',
+        'projects.p2Tag2': 'Arduino',
+        'projects.p2Tag3': 'Smart Parking',
+        'projects.p2Tag4': 'Hardware',
+        'projects.p3Alt': 'Smart Mushroom — IoT microcontroller, relay module, and water pump wiring for automated mushroom cultivation',
+        'projects.p3Fallback': 'Smart Mushroom',
+        'projects.p3Badge': 'Prototype',
+        'projects.p3Cat': '03 / Hardware & IoT',
+        'projects.p3Title': 'Smart Mushroom — Automated Mushroom Cultivation System',
+        'projects.p3Desc': 'An IoT hardware prototype designed to automate mushroom cultivation care and environmental control using a microcontroller circuit, relay module, and an automated watering/pump system.',
+        'projects.p3Tag1': 'IoT',
+        'projects.p3Tag2': 'Hardware',
+        'projects.p3Tag3': 'Automation',
+        'projects.p3Tag4': 'Relay',
+        'projects.p4Alt': 'SmartClass — Wokwi ESP32 and DHT22 temperature monitoring simulation with relay-controlled fan',
+        'projects.p4Fallback': 'SmartClass',
+        'projects.p4Badge': 'Midterm Project',
+        'projects.p4Cat': '04 / IoT Simulation & Web (Wokwi)',
+        'projects.p4Title': 'SmartClass — Classroom Temperature Monitoring & Control',
+        'projects.p4Desc': 'A midterm project built with Wokwi simulation and a web interface using ESP32 and a DHT22 sensor to monitor room temperature and automatically control a fan via a relay module (32°C ON / 30°C OFF threshold) with LED indicators.',
+        'projects.p4Tag1': 'ESP32',
+        'projects.p4Tag2': 'DHT22',
+        'projects.p4Tag3': 'Wokwi',
+        'projects.p4Tag4': 'Relay',
+        'projects.p4Tag5': 'Web Monitoring',
+        'projects.p5Alt': 'NetraGuide — ESP32 and HC-SR04 smart cane prototype with buzzer and LED distance alerts',
+        'projects.p5Fallback': 'NetraGuide',
+        'projects.p5Badge': 'Personal Project',
+        'projects.p5Cat': '05 / Assistive IoT Prototype',
+        'projects.p5Title': 'NetraGuide — Smart Cane for the Visually Impaired',
+        'projects.p5Desc': 'A personal project using ESP32 and an HC-SR04 ultrasonic sensor to assist visually impaired navigation. Features 4 distance alert zones (Safe >150 cm, Caution 100–150 cm, Close 50–100 cm, Danger <50 cm) with buzzer and LED (vibration motor simulation) feedback.',
+        'projects.p5Tag1': 'ESP32',
+        'projects.p5Tag2': 'HC-SR04',
+        'projects.p5Tag3': 'Ultrasonic',
+        'projects.p5Tag4': 'Assistive Tech',
+        'projects.p5Tag5': 'Wokwi',
+        'cta.title': "Let's build something meaningful.",
+        'cta.desc': "I'm always excited to learn, collaborate, and turn ideas into useful digital experiences.",
+        'cta.btn': 'Say hello',
+        'footer.desc': 'Informatics student crafting web experiences, APIs, IoT prototypes, and smart digital solutions.',
+        'footer.top': 'Back to top',
+        'footer.copy': '© 2026 Hanna Maranatha. All rights reserved.',
+        'footer.credit1': 'Designed with care',
+        'footer.credit2': 'Built with HTML, Tailwind & JS'
+      },
+      id: {
+        'meta.title': 'Hanna Maranatha | Portofolio',
+        'meta.description': 'Portofolio Hanna Maranatha — mahasiswa Informatika yang membangun aplikasi web, REST API, prototipe IoT, dan solusi digital cerdas.',
+        'nav.about': 'Tentang Saya',
+        'nav.experience': 'Pengalaman',
+        'nav.projects': 'Proyek',
+        'nav.cta': 'Hubungi Saya!',
+        'menu.open': 'Buka menu',
+        'hero.wordmark': 'PORTOFOLIO',
+        'hero.role': 'Mahasiswa Informatika',
+        'hero.bio': 'Mahasiswa Informatika yang membangun aplikasi web, REST API, prototipe IoT, dan solusi digital cerdas.',
+        'hero.photoAlt': 'Potret Hanna Maranatha mengenakan jaket almamater kampus',
+        'hero.photoFallback': 'Foto Utama',
+        'hero.connect': 'Mari Terhubung',
+        'hero.stripWeb': 'Pengembangan Web',
+        'hero.stripDss': 'SPK & Solusi Cerdas',
+        'hero.since': 'SEJAK 2025',
+        'hero.scrollAria': 'Gulir ke bawah menuju bagian Tentang Saya',
+        'hero.scroll': 'Gulir<br/>ke Bawah',
+        'about.tag': 'Tentang Saya',
+        'about.hello': 'Halo,',
+        'about.intro': 'Saya Hanna!',
+        'about.bio': 'Saya adalah <span class="font-semibold text-ink">mahasiswa Informatika</span> di <span class="font-semibold text-ink">Universitas Hayam Wuruk Perbanas</span>, Surabaya, dengan semangat untuk menciptakan produk digital yang bermanfaat. Saya senang mendalami pengembangan web, REST API, prototipe IoT, sistem pendukung keputusan, serta kepemimpinan organisasi&mdash;mengubah ide menjadi solusi yang cerdas dan bermanfaat.',
+        'about.open': 'Terbuka untuk kolaborasi & pembelajaran',
+        'about.stat1': 'Memulai perjalanan di Informatika',
+        'about.stat2': 'Proyek unggulan yang dibangun',
+        'about.stat3': 'Rasa ingin tahu untuk terus berkembang',
+        'about.photoAlt': 'Hanna Maranatha saat acara Rutin Perdana',
+        'about.photoFallback': 'Foto Profil',
+        'about.badgeMajor': 'Informatika',
+        'contact.title': 'Kontak',
+        'contact.locationLabel': 'Lokasi',
+        'contact.location': 'Surabaya, Jawa Timur, Indonesia',
+        'contact.phoneLabel': 'Telepon / WhatsApp',
+        'resume.decor': 'RIWAYAT',
+        'resume.tag': 'Riwayat',
+        'resume.heading1': 'Pendidikan, pengalaman',
+        'resume.heading2': '& keterampilan.',
+        'resume.intro': 'Sekilas tentang perjalanan akademik, keterlibatan organisasi, serta perangkat yang saya gunakan untuk membangun solusi digital yang matang.',
+        'edu.title': 'Pendidikan',
+        'edu.period': '2025 – Sekarang',
+        'edu.degree': 'S1 Informatika',
+        'edu.desc': 'Membangun fondasi yang kuat dalam pengembangan perangkat lunak, data, pemikiran sistem, dan pemecahan masalah praktis melalui mata kuliah serta proyek langsung.',
+        'exp.title': 'Pengalaman & Organisasi',
+        'exp.active': 'Aktif',
+        'exp.1.desc': 'Mengelola program rutin organisasi dan aktif berkontribusi dalam panitia acara kampus.',
+        'exp.date.dec': 'Des 2026',
+        'exp.2.role': 'Pembawa Acara (Master of Ceremonies / MC)',
+        'exp.2.desc': 'Memimpin jalannya acara pada 12 Desember 2026, melibatkan peserta serta memastikan sesi pembinaan rutin berlangsung lancar dan sesuai jadwal.',
+        'exp.3.role': 'Ketua Pelaksana (Event Chair)',
+        'exp.3.desc': 'Memimpin perencanaan, koordinasi tim, dan pelaksanaan sesi pembinaan rutin dari awal hingga akhir, memastikan seluruh jadwal, logistik, dan aktivitas peserta berjalan lancar.',
+        'exp.4.role': 'Koordinator Humas (Public Relations Coordinator)',
+        'exp.4.desc': 'Mengoordinasikan komunikasi eksternal dan internal, mengelola penjangkauan peserta, serta menangani distribusi informasi untuk acara kolaboratif tersebut.',
+        'exp.5.role': 'Anggota Pubdok (Publication & Documentation)',
+        'exp.5.desc': 'Bertanggung jawab atas dokumentasi acara, mendokumentasikan momen penting, serta mendukung materi promosi dan publikasi untuk Seminar Nasional Informatika.',
+        'exp.6.role': 'Anggota Divisi Acara (Event Division)',
+        'exp.6.desc': 'Membantu penyusunan rundown, koordinasi pembicara dan logistik panggung, serta memastikan kelancaran pelaksanaan selama seminar nasional.',
+        'exp.7.role': 'Anggota Divisi KSK — Sekretariat & Konsumsi',
+        'exp.7.desc': 'Mendukung tugas administrasi, pengelolaan absensi, dan koordinasi operasional untuk program kampus kolaboratif tersebut.',
+        'exp.orgMoment': 'Momen Organisasi',
+        'exp.orgAlt1': 'Foto bersama Pembinaan Rutin Perdana UPKM KOMTIF 2026/2027',
+        'exp.orgAlt2': 'Foto bersama tim di luar ruangan',
+        'exp.orgAlt3': 'Foto bersama acara di aula kampus',
+        'exp.orgAlt4': 'Dokumentasi Seminar Nasional Cyberfest 2026',
+        'exp.orgFallback2': 'Luar Ruangan',
+        'exp.orgFallback4': 'Cyberfest',
+        'exp.tag1': '#PengembanganWeb',
+        'exp.tag2': '#Kepemimpinan',
+        'exp.tag3': '#BerbicaraDiDepanUmum',
+        'exp.tag4': '#Adaptabilitas',
+        'skills.title': 'Keterampilan Teknis',
+        'skills.groupHardware': 'Perangkat Keras & IoT',
+        'skills.iot': 'IoT',
+        'skills.arduino': 'Arduino',
+        'skills.esp32': 'ESP32',
+        'skills.sensors': 'Sensor',
+        'skills.groupDatabases': 'Basis Data',
+        'skills.mysql': 'MySQL',
+        'skills.sql': 'SQL',
+        'skills.dbDesign': 'Desain Basis Data',
+        'skills.groupWeb': 'Web & Logika',
+        'skills.html': 'HTML',
+        'skills.css': 'CSS',
+        'skills.javascript': 'JavaScript',
+        'skills.php': 'PHP',
+        'skills.groupTools': 'Perangkat & Deployment',
+        'skills.git': 'Git',
+        'skills.github': 'GitHub',
+        'skills.vercel': 'Vercel',
+        'skills.xampp': 'XAMPP',
+        'skills.vscode': 'Vs Code',
+        'skills.wokwi': 'Wokwi',
+        'skills.canva': 'Canva',
+        'skills.infinityfree': 'InfinityFree',
+        'skills.groupAI': 'AI & Produktivitas',
+        'skills.promptEngineering': 'Prompt Engineering',
+        'lang.title': 'Bahasa',
+        'lang.idName': 'Bahasa Indonesia',
+        'lang.idDesc': 'Kemahiran penutur asli',
+        'lang.idLevel': 'Asli',
+        'lang.enName': 'Bahasa Inggris',
+        'lang.enDesc': 'Komunikasi kerja profesional',
+        'lang.enLevel': 'Menengah',
+        'note.title': 'Terus belajar, terus berkarya.',
+        'note.desc': 'Saya senang memadukan logika, kreativitas, dan kerja sama tim untuk menghasilkan solusi yang bermanfaat sekaligus dekat dengan kebutuhan pengguna.',
+        'projects.decor': 'KARYA',
+        'projects.tag': 'Proyek Unggulan',
+        'projects.heading1': 'Karya pilihan',
+        'projects.heading2': '& eksplorasi.',
+        'projects.intro': 'Proyek akademik dan prototipe perangkat keras/lunak pilihan yang mencerminkan cara saya belajar melalui praktik langsung.',
+        'projects.p1Alt': 'Tampilan dasbor SPK UKM TOPSIS',
+        'projects.p1Badge': 'Pendukung Keputusan',
+        'projects.p1Cat': '01 / Sistem Pendukung Keputusan',
+        'projects.p1Desc': 'Dasbor sistem pendukung keputusan untuk pemilihan lokasi acara rutin UKM menggunakan metode TOPSIS, lengkap dengan bobot kriteria, penilaian, dan laporan peringkat untuk mendukung pengambilan keputusan yang lebih tepat.',
+        'projects.p1Tag3': 'Aplikasi Web',
+        'projects.p2Alt': 'Prototipe IoT Smart Parking System dengan sensor deteksi slot parkir real-time dan antarmuka pemantauan digital',
+        'projects.p2Fallback': 'IoT Smart Parking System',
+        'projects.p2Badge': 'Prototipe',
+        'projects.p2Cat': '02 / Perangkat Keras & Lunak',
+        'projects.p2Title': 'Prototipe IoT Smart Parking System',
+        'projects.p2Desc': 'Prototipe kolaboratif perangkat keras dan lunak sistem parkir pintar berbasis Arduino dan IoT, dilengkapi sensor deteksi slot parkir secara real-time dan antarmuka pemantauan digital.',
+        'projects.p2Tag1': 'IoT',
+        'projects.p2Tag2': 'Arduino',
+        'projects.p2Tag3': 'Smart Parking',
+        'projects.p2Tag4': 'Perangkat Keras',
+        'projects.p3Alt': 'Smart Mushroom — rangkaian mikrokontroler IoT, modul relay, dan pompa air untuk otomasi budidaya jamur',
+        'projects.p3Fallback': 'Smart Mushroom',
+        'projects.p3Badge': 'Prototipe',
+        'projects.p3Cat': '03 / Perangkat Keras & IoT',
+        'projects.p3Title': 'Smart Mushroom — Sistem Otomasi Budidaya Jamur',
+        'projects.p3Desc': 'Prototipe perangkat keras IoT untuk membantu perawatan dan menjaga lingkungan tumbuh jamur secara otomatis menggunakan rangkaian mikrokontroler, modul relay, dan sistem penyiraman/pompa air.',
+        'projects.p3Tag1': 'IoT',
+        'projects.p3Tag2': 'Perangkat Keras',
+        'projects.p3Tag3': 'Otomasi',
+        'projects.p3Tag4': 'Relay',
+        'projects.p4Alt': 'SmartClass — simulasi Wokwi ESP32 dan sensor DHT22 untuk pemantauan suhu dengan kipas terkontrol relay',
+        'projects.p4Fallback': 'SmartClass',
+        'projects.p4Badge': 'Proyek UTS',
+        'projects.p4Cat': '04 / Simulasi IoT & Web (Wokwi)',
+        'projects.p4Title': 'SmartClass — Pemantauan & Kontrol Suhu Ruang Kelas',
+        'projects.p4Desc': 'Proyek UTS berbasis simulasi Wokwi dan antarmuka web menggunakan ESP32 serta sensor DHT22 untuk membaca suhu ruangan dan mengontrol kipas otomatis melalui modul relay (batas aktif 32°C dan nonaktif 30°C) dengan indikator LED.',
+        'projects.p4Tag1': 'ESP32',
+        'projects.p4Tag2': 'DHT22',
+        'projects.p4Tag3': 'Wokwi',
+        'projects.p4Tag4': 'Relay',
+        'projects.p4Tag5': 'Pemantauan Web',
+        'projects.p5Alt': 'NetraGuide — prototipe tongkat pintar ESP32 dan HC-SR04 dengan peringatan jarak buzzer dan LED',
+        'projects.p5Fallback': 'NetraGuide',
+        'projects.p5Badge': 'Proyek Mandiri',
+        'projects.p5Cat': '05 / Prototipe IoT Asistif',
+        'projects.p5Title': 'NetraGuide — Tongkat Pintar untuk Tunanetra',
+        'projects.p5Desc': 'Proyek mandiri berbasis ESP32 dan sensor ultrasonik HC-SR04 untuk membantu navigasi penyandang tunanetra. Sistem memiliki 4 zona peringatan jarak (Aman >150 cm, Waspada 100–150 cm, Dekat 50–100 cm, Bahaya <50 cm) dengan umpan balik buzzer dan LED (simulasi motor getar).',
+        'projects.p5Tag1': 'ESP32',
+        'projects.p5Tag2': 'HC-SR04',
+        'projects.p5Tag3': 'Ultrasonik',
+        'projects.p5Tag4': 'Teknologi Asistif',
+        'projects.p5Tag5': 'Wokwi',
+        'cta.title': 'Mari membangun sesuatu yang bermakna.',
+        'cta.desc': 'Saya selalu antusias untuk belajar, berkolaborasi, dan mengubah ide menjadi pengalaman digital yang bermanfaat.',
+        'cta.btn': 'Hubungi Saya',
+        'footer.desc': 'Mahasiswa Informatika yang merancang pengalaman web, REST API, prototipe IoT, dan solusi digital cerdas.',
+        'footer.top': 'Kembali ke atas',
+        'footer.copy': '© 2026 Hanna Maranatha. Seluruh hak cipta dilindungi.',
+        'footer.credit1': 'Dirancang dengan sepenuh hati',
+        'footer.credit2': 'Dibangun dengan HTML, Tailwind & JS'
+      }
+    };
+
+    function setLanguage(lang) {
+      const dict = i18n[lang];
+      if (!dict) return;
+      document.documentElement.lang = lang;
+      document.title = dict['meta.title'];
+      const metaDesc = document.querySelector('meta[name="description"]');
+      if (metaDesc) metaDesc.setAttribute('content', dict['meta.description']);
+
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const value = dict[el.getAttribute('data-i18n')];
+        if (value !== undefined) el.textContent = value;
+      });
+      document.querySelectorAll('[data-i18n-html]').forEach(el => {
+        const value = dict[el.getAttribute('data-i18n-html')];
+        if (value !== undefined) el.innerHTML = value;
+      });
+      document.querySelectorAll('[data-i18n-alt]').forEach(el => {
+        const value = dict[el.getAttribute('data-i18n-alt')];
+        if (value !== undefined) el.setAttribute('alt', value);
+      });
+      document.querySelectorAll('[data-i18n-aria]').forEach(el => {
+        const value = dict[el.getAttribute('data-i18n-aria')];
+        if (value !== undefined) el.setAttribute('aria-label', value);
+      });
+
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        const active = btn.getAttribute('data-lang') === lang;
+        btn.classList.toggle('is-active', active);
+        btn.setAttribute('aria-pressed', String(active));
+      });
+    }
+
+    document.querySelectorAll('.lang-btn').forEach(btn => {
+      btn.addEventListener('click', () => setLanguage(btn.getAttribute('data-lang')));
+    });
+    setLanguage('en');
+
+    // Active section hint on nav (subtle)
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('.nav-link');
+    function updateActiveNav() {
+      let currentId = '';
+      sections.forEach(section => {
+        const rect = section.getBoundingClientRect();
+        if (rect.top <= 140 && rect.bottom >= 140) currentId = section.id;
+      });
+      navLinks.forEach(link => {
+        const isActive = link.getAttribute('href') === '#' + currentId;
+        link.style.color = isActive ? '#F2B233' : '';
+      });
+    }
+    window.addEventListener('scroll', updateActiveNav, { passive: true });
+    updateActiveNav();
+  </script>
+</body>
+</html>
